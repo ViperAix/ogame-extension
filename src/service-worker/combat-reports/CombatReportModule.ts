@@ -17,7 +17,6 @@ import { getPlayerDatabase } from '@ogame-tracker/shared/db/access';
 import { settingsService } from '../main';
 import { OgameCombatReport } from '@ogame-tracker/shared/models/ogame/combats/OgameCombatReport';
 import { getLanguage } from '@ogame-tracker/shared/i18n/getLanguage';
-import { PlanetType } from '@ogame-tracker/shared/models/ogame/common/PlanetType';
 
 type CombatReportResult =
     | {
@@ -38,7 +37,7 @@ export class CombatReportModule {
 
         // check if combat report already tracked => if true, return tracked data
         const knownReport = await db.get('combatReports', combatReportData.id);
-        if (knownReport != null && !this.#mayBeUnclassifiedAnomalyCombat(knownReport)) {
+        if (knownReport != null) {
             return {
                 success: true,
                 result: {
@@ -87,8 +86,7 @@ export class CombatReportModule {
                 success: true,
                 result: {
                     report,
-                    // a reclassified report is not new, so it must not be counted twice
-                    isAlreadyTracked: knownReport != null,
+                    isAlreadyTracked: false,
                     ignored: false,
                 },
             };
@@ -104,9 +102,8 @@ export class CombatReportModule {
         const db = await getPlayerDatabase(message.ogameMeta);
 
         // check if expedition already tracked => if true, return tracked data
-        // (reports that may be misclassified anomaly combats are reported as unknown so they get tracked again)
         const knownReport = await db.get('combatReports', message.data);
-        if (knownReport != null && !this.#mayBeUnclassifiedAnomalyCombat(knownReport)) {
+        if (knownReport != null) {
             return {
                 success: true,
                 result: {
@@ -187,13 +184,5 @@ export class CombatReportModule {
             lostShips,
         };
         return report;
-    }
-
-    /**
-     * Before anomalies were supported, anomaly combats were saved as combats against players on a moon.
-     * Such reports have no `isAnomaly` flag and are tracked again once to fix their classification.
-     */
-    #mayBeUnclassifiedAnomalyCombat(report: CombatReport): boolean {
-        return report.isAnomaly == null && !report.isExpedition && report.coordinates.type == PlanetType.moon;
     }
 }
