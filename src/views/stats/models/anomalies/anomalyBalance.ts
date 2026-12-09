@@ -6,13 +6,12 @@ import { useCombatReportStore } from '@stats/data/CombatReportDataModule';
 import { useSettingsStore } from '@stats/data/SettingsDataModule';
 import { getMsuOrDsu } from '@stats/models/settings/getMsuOrDsu';
 
-/** all values are resource units converted to MSU or DSU, costs and losses are negative */
+/** all values are resource units converted to MSU or DSU, losses are negative */
 export interface DailyAnomalyBalance {
     date: number;
     rewardResources: number;
     rewardShips: number;
     lostShips: number;
-    lithiumCost: number;
     total: number;
 }
 
@@ -22,11 +21,7 @@ export function useAnomalyBalance() {
     const settingsStore = useSettingsStore();
 
     const balancePerDay = computed<Partial<Record<number, DailyAnomalyBalance>>>(() => {
-        const {
-            expeditionFoundShipsResourceUnits: found,
-            lostShipsResourceUnits: lost,
-            anomalies,
-        } = settingsStore.settings;
+        const { expeditionFoundShipsResourceUnits: found, lostShipsResourceUnits: lost } = settingsStore.settings;
         const foundFactors: Record<ResourceType, number> = {
             metal: found.factor,
             crystal: found.factor,
@@ -45,11 +40,6 @@ export function useAnomalyBalance() {
             const day = getDay(reward.date);
             day.rewardResources += getMsuOrDsu(reward.resources);
             day.rewardShips += getMsuOrDsu(reward.shipResourceUnits, foundFactors);
-            day.lithiumCost -= getMsuOrDsu({
-                metal: reward.lithiumCost * anomalies.lithiumMetalValue,
-                crystal: 0,
-                deuterium: 0,
-            });
         }
 
         for (const combats of combatReportStore.dailyResultsArray) {
@@ -60,7 +50,7 @@ export function useAnomalyBalance() {
         }
 
         Object.values(result).forEach(day => {
-            day!.total = day!.rewardResources + day!.rewardShips + day!.lostShips + day!.lithiumCost;
+            day!.total = day!.rewardResources + day!.rewardShips + day!.lostShips;
         });
         return result;
     });
@@ -76,5 +66,5 @@ export function useAnomalyBalance() {
 }
 
 function getEmptyBalance(date: number): DailyAnomalyBalance {
-    return { date, rewardResources: 0, rewardShips: 0, lostShips: 0, lithiumCost: 0, total: 0 };
+    return { date, rewardResources: 0, rewardShips: 0, lostShips: 0, total: 0 };
 }

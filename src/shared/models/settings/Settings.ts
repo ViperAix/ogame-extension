@@ -82,11 +82,6 @@ export interface Settings {
         separateExpeditionDebrisFields: boolean;
     };
 
-    anomalies: {
-        /** how much metal 1 lithium is worth, used to include lithium costs in the anomaly balance */
-        lithiumMetalValue: number;
-    };
-
     messageTracking: {
         showSimplifiedResults: boolean;
     };

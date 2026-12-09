@@ -25,8 +25,6 @@ export interface DailyAnomalyRewardResult {
     ships: Record<ShipType, number>;
     /** raw resource cost of the rewarded ships, factors are applied in the views */
     shipResourceUnits: Record<ResourceType, number>;
-    lithiumCost: number;
-    darkMatterCost: number;
 }
 
 export const useAnomalyRewardStore = defineStore('anomalyReward', () => {
@@ -115,10 +113,6 @@ export const useAnomalyRewardStore = defineStore('anomalyReward', () => {
 
     function addCost(cost: AnomalyCost) {
         costs.value.push(cost);
-
-        const dailyResult = getDailyResult(cost.date);
-        dailyResult.lithiumCost += cost.lithium;
-        dailyResult.darkMatterCost += cost.darkMatter;
     }
 
     function getNewDailyResult(date: number): DailyAnomalyRewardResult {
@@ -128,8 +122,6 @@ export const useAnomalyRewardStore = defineStore('anomalyReward', () => {
             resources: createRecord(ResourceTypes, 0),
             ships: createRecord(ShipTypes, 0),
             shipResourceUnits: createRecord(ResourceTypes, 0),
-            lithiumCost: 0,
-            darkMatterCost: 0,
         };
     }
 

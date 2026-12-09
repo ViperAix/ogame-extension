@@ -11,7 +11,6 @@ export interface AnomaliesTranslations {
         rewardResources: string;
         rewardShips: string;
         lostShips: string;
-        lithiumCost: string;
         total: string;
     };
     missions: {
@@ -24,8 +23,5 @@ export interface AnomaliesTranslations {
         darkMatterCost: string;
         lostShips: string;
         noRewardsTracked: string;
-    };
-    settings: {
-        lithiumValue: string;
     };
 }

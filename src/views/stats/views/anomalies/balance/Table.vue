@@ -10,7 +10,6 @@
             </template>
 
             <ConversionRateSettings />
-            <LithiumValueSettings />
             <ExpeditionShipResourceUnitsFactorSettings />
             <LostShipResourceUnitsFactorSettings />
             <DateRangeSettings class="two-column" />
@@ -29,7 +28,6 @@ import ConversionRateSettings from '@stats/components/settings/ConversionRateSet
 import DateRangeSettings from '@stats/components/settings/DateRangeSettings.vue';
 import ExpeditionShipResourceUnitsFactorSettings from '@stats/components/settings/ExpeditionShipResourceUnitsFactorSettings.vue';
 import LostShipResourceUnitsFactorSettings from '@stats/components/settings/LostShipResourceUnitsFactorSettings.vue';
-import LithiumValueSettings from '@stats/components/settings/anomalies/LithiumValueSettings.vue';
 import { useAnomalyBalance } from '@stats/models/anomalies/anomalyBalance';
 import type { DailyAnomalyBalance } from '@stats/models/anomalies/anomalyBalance';
 
@@ -48,7 +46,6 @@ const items = computed<RangedStatsTableItem<DailyAnomalyBalance>[]>(() => {
         { label: i18n.rewardResources, getValue: days => sum(days, 'rewardResources') },
         { label: i18n.rewardShips, getValue: days => sum(days, 'rewardShips') },
         { label: i18n.lostShips, getValue: days => sum(days, 'lostShips') },
-        { label: i18n.lithiumCost, getValue: days => sum(days, 'lithiumCost') },
     ];
 });
 

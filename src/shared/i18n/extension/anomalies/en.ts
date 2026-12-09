@@ -13,7 +13,6 @@ export const en: AnomaliesTranslations = {
         rewardResources: 'Rewards (Resources)',
         rewardShips: 'Rewards (Ships)',
         lostShips: 'Lost Ships',
-        lithiumCost: 'Lithium Cost',
         total: 'Balance',
     },
     missions: {
@@ -27,8 +26,5 @@ export const en: AnomaliesTranslations = {
         lostShips: 'Lost Ships',
         noRewardsTracked:
             'No rewards tracked yet. Rewards are tracked when you collect them in the interstellar anomaly scanner.',
-    },
-    settings: {
-        lithiumValue: 'Value of 1 lithium in metal',
     },
 };

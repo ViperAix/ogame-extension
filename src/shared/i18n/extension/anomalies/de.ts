@@ -13,7 +13,6 @@ export const de: AnomaliesTranslations = {
         rewardResources: 'Belohnungen (Ressourcen)',
         rewardShips: 'Belohnungen (Schiffe)',
         lostShips: 'Verlorene Schiffe',
-        lithiumCost: 'Lithiumkosten',
         total: 'Bilanz',
     },
     missions: {
@@ -27,8 +26,5 @@ export const de: AnomaliesTranslations = {
         lostShips: 'Verlorene Schiffe',
         noRewardsTracked:
             'Noch keine Belohnungen erfasst. Belohnungen werden erfasst, wenn du sie im IA-Scanner einforderst.',
-    },
-    settings: {
-        lithiumValue: 'Wert von 1 Lithium in Metall',
     },
 };

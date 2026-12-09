@@ -10,7 +10,6 @@
             </template>
 
             <ConversionRateSettings />
-            <LithiumValueSettings />
             <ExpeditionShipResourceUnitsFactorSettings />
             <LostShipResourceUnitsFactorSettings />
         </FloatingMenu>
@@ -27,7 +26,6 @@ import { useSettingsStore } from '@stats/data/SettingsDataModule';
 import ConversionRateSettings from '@stats/components/settings/ConversionRateSettings.vue';
 import ExpeditionShipResourceUnitsFactorSettings from '@stats/components/settings/ExpeditionShipResourceUnitsFactorSettings.vue';
 import LostShipResourceUnitsFactorSettings from '@stats/components/settings/LostShipResourceUnitsFactorSettings.vue';
-import LithiumValueSettings from '@stats/components/settings/anomalies/LithiumValueSettings.vue';
 import { useAnomalyBalance } from '@stats/models/anomalies/anomalyBalance';
 import type { DailyAnomalyBalance } from '@stats/models/anomalies/anomalyBalance';
 
@@ -62,13 +60,6 @@ const datasets = computed<StatsChartDataset<DailyAnomalyBalance>[]>(() => {
             color: '#c51b00',
             filled: true,
             getValue: day => day.lostShips,
-        },
-        {
-            key: 'lithiumCost',
-            label: i18n.lithiumCost,
-            color: '#8e44ad',
-            filled: true,
-            getValue: day => day.lithiumCost,
         },
         {
             key: 'total',
